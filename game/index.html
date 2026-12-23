@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senja Slipstream — Balap Kart Pesisir</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #1b1035; min-height: 100vh; display: flex; flex-direction: column;
+         align-items: center; justify-content: center; font-family: "Trebuchet MS", Verdana, sans-serif; color: #fff; }
+  #wrap { position: relative; width: min(1280px, 100vw); }
+  canvas { width: 100%; display: block; border-radius: 10px; box-shadow: 0 18px 60px rgba(0,0,0,.55); background: #7fb069; }
+  .pad { position: absolute; bottom: 14px; display: flex; gap: 10px; }
+  .pad.left { left: 150px; } .pad.right { right: 280px; }
+  body.shot .pad, body.shot footer { display: none; }
+  button[data-btn] { width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55);
+    background: rgba(16,18,40,.55); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+    touch-action: none; user-select: none; -webkit-user-select: none; }
+  button[data-btn].on { background: rgba(255,209,102,.85); color: #3a2a00; }
+  footer { padding: 10px; font-size: 14px; color: #cfe8ff; text-align: center; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div class="pad left">
+    <button data-btn="left" aria-label="Belok kiri">◀</button>
+    <button data-btn="right" aria-label="Belok kanan">▶</button>
+    <button data-btn="drift" aria-label="Drift">DRIFT</button>
+  </div>
+  <div class="pad right">
+    <button data-btn="item" aria-label="Pakai item">ITEM</button>
+    <button data-btn="brake" aria-label="Rem">REM</button>
+    <button data-btn="gas" aria-label="Gas">GAS</button>
+  </div>
+</div>
+<footer>Senja Slipstream · ↑/W gas · ↓/S rem · ←→/AD belok · SHIFT drift-boost · X item · P jeda · R ulang · tombol layar juga bisa diklik</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
